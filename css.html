@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CO3 Flashcard Module</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#2c3e50;
+    }
+
+    .container{
+      text-align:center;
+    }
+
+    h1{
+      color:white;
+      margin-bottom:20px;
+    }
+
+    .flashcard-container{
+      perspective:1000px;
+    }
+
+    .flashcard{
+      width:300px;
+      height:200px;
+      position:relative;
+      transform-style:preserve-3d;
+      transition:transform 0.7s;
+      cursor:pointer;
+      margin:auto;
+    }
+
+    .flashcard.flip{
+      transform:rotateY(180deg);
+    }
+
+    .card{
+      position:absolute;
+      width:100%;
+      height:100%;
+      border-radius:12px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:30px;
+      color:white;
+      font-weight:bold;
+      backface-visibility:hidden;
+    }
+
+    .front{
+      background:#3498db;
+    }
+
+    .back{
+      background:#27ae60;
+      transform:rotateY(180deg);
+    }
+
+    button{
+      margin-top:20px;
+      padding:10px 20px;
+      border:none;
+      border-radius:5px;
+      background:white;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#ddd;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Language Flashcards</h1>
+
+    <div class="flashcard-container">
+
+      <div class="flashcard" id="flashcard">
+
+        <div class="card front" id="front">
+          Hello
+        </div>
+
+        <div class="card back" id="back">
+          Hola
+        </div>
+
+      </div>
+
+    </div>
+
+    <button onclick="nextCard()">Next Card</button>
+
+  </div>
+
+  <script>
+
+    const cards = [
+      {
+        front:"Hello",
+        back:"Hola"
+      },
+      {
+        front:"Thank You",
+        back:"Gracias"
+      },
+      {
+        front:"Good Morning",
+        back:"Buenos Días"
+      },
+      {
+        front:"Friend",
+        back:"Amigo"
+      }
+    ];
+
+    let index = 0;
+
+    const flashcard = document.getElementById("flashcard");
+    const front = document.getElementById("front");
+    const back = document.getElementById("back");
+
+    flashcard.addEventListener("click", function(){
+      flashcard.classList.toggle("flip");
+    });
+
+    function nextCard(){
+
+      flashcard.classList.remove("flip");
+
+      index = (index + 1) % cards.length;
+
+      front.innerText = cards[index].front;
+      back.innerText = cards[index].back;
+    }
+
+  </script>
+
+</body>
+</html>
