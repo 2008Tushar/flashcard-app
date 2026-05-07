@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CO3 Flashcard - Stage 3</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#1e272e;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .container{
+      text-align:center;
+      color:white;
+    }
+
+    h1{
+      margin-bottom:20px;
+    }
+
+    #score{
+      margin-bottom:15px;
+      font-size:20px;
+    }
+
+    .flashcard-container{
+      perspective:1000px;
+    }
+
+    .flashcard{
+      width:320px;
+      height:220px;
+      position:relative;
+      transform-style:preserve-3d;
+      transition:transform 0.7s;
+      cursor:pointer;
+      margin:auto;
+    }
+
+    .flashcard.flip{
+      transform:rotateY(180deg);
+    }
+
+    .card{
+      position:absolute;
+      width:100%;
+      height:100%;
+      border-radius:15px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      font-weight:bold;
+      color:white;
+      backface-visibility:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .front{
+      background:#0984e3;
+    }
+
+    .back{
+      background:#00b894;
+      transform:rotateY(180deg);
+    }
+
+    .buttons{
+      margin-top:25px;
+    }
+
+    button{
+      padding:10px 20px;
+      margin:5px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .prev-btn{
+      background:#d63031;
+      color:white;
+    }
+
+    .next-btn{
+      background:#fdcb6e;
+    }
+
+    .instruction{
+      margin-top:15px;
+      color:#dfe6e9;
+      font-size:14px;
+    }
+
+    @media(max-width:400px){
+
+      .flashcard{
+        width:260px;
+        height:180px;
+      }
+
+      .card{
+        font-size:22px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Language Flashcards</h1>
+
+    <h2 id="score">Card 1 of 5</h2>
+
+    <div class="flashcard-container">
+
+      <div class="flashcard" id="flashcard">
+
+        <div class="card front" id="front">
+          Hello
+        </div>
+
+        <div class="card back" id="back">
+          Hola
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="buttons">
+
+      <button class="prev-btn" onclick="prevCard()">
+        Previous
+      </button>
+
+      <button class="next-btn" onclick="nextCard()">
+        Next
+      </button>
+
+    </div>
+
+    <div class="instruction">
+      Click on the flashcard to flip
+    </div>
+
+  </div>
+
+  <script>
+
+    const cards = [
+
+      {
+        front:"Hello",
+        back:"Hola"
+      },
+
+      {
+        front:"Good Morning",
+        back:"Buenos Días"
+      },
+
+      {
+        front:"Friend",
+        back:"Amigo"
+      },
+
+      {
+        front:"Thank You",
+        back:"Gracias"
+      },
+
+      {
+        front:"Welcome",
+        back:"Bienvenido"
+      }
+
+    ];
+
+    let index = 0;
+
+    const flashcard = document.getElementById("flashcard");
+    const front = document.getElementById("front");
+    const back = document.getElementById("back");
+    const score = document.getElementById("score");
+
+    // Flip card
+    flashcard.addEventListener("click", function(){
+
+      flashcard.classList.toggle("flip");
+
+    });
+
+    // Update card data
+    function updateCard(){
+
+      front.innerText = cards[index].front;
+      back.innerText = cards[index].back;
+
+      score.innerText =
+      `Card ${index + 1} of ${cards.length}`;
+
+    }
+
+    // Next card
+    function nextCard(){
+
+      flashcard.classList.remove("flip");
+
+      index++;
+
+      if(index >= cards.length){
+        index = 0;
+      }
+
+      updateCard();
+
+    }
+
+    // Previous card
+    function prevCard(){
+
+      flashcard.classList.remove("flip");
+
+      index--;
+
+      if(index < 0){
+        index = cards.length - 1;
+      }
+
+      updateCard();
+
+    }
+
+  </script>
+
+</body>
+</html>
